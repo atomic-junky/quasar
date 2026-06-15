@@ -19,26 +19,8 @@ public class ServerConnectionListener {
                 case WORLD_SPAWN -> {
                     teleportToWorldSpawn(player);
                 }
-                case PLAYER_SPAWN -> {
-                    assert player.getRespawnConfig() != null;
-                    BlockPos spawn = player.getRespawnConfig().respawnData().pos();
-                    ServerLevel spawnLevel = server.getLevel(player.getRespawnConfig().respawnData().dimension());
-                    if (spawnLevel != null) {
-                        player.teleportTo(
-                                spawnLevel,
-                                spawn.getX() + 0.5,
-                                spawn.getY(),
-                                spawn.getZ() + 0.5,
-                                Set.of(),
-                                player.getYRot(),
-                                player.getXRot(),
-                                false
-                        );
-                    } else {
-                        teleportToWorldSpawn(player);
-                    }
+                case PLAYER_SPAWN, NONE -> {
                 }
-                case NONE -> {}
             }
         });
     }
